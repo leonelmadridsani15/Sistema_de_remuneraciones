@@ -3185,6 +3185,10 @@ input[type="radio"] {
   }
 }
 
+.mobile-menu-button {
+  display: none;
+}
+
 .topbar-profile-link {
   display: flex;
   align-items: center;
@@ -3625,6 +3629,299 @@ html.dark .recharts-cartesian-axis-tick-value,
 html.dark .recharts-legend-item-text {
   fill: #a1a1aa !important;
   color: #a1a1aa !important;
+}
+
+@media (max-width: 1023px) {
+  .mobile-navigation-shell {
+    display: contents;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e4e4e7;
+    border-radius: 12px;
+    background: #fff;
+    color: #18181b;
+    cursor: pointer;
+  }
+
+  .mobile-navigation-open .mobile-menu-button {
+    position: relative;
+    z-index: 51;
+  }
+
+  .mobile-navigation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    border: 0;
+    background: rgb(0 0 0 / 40%);
+    cursor: pointer;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    display: flex;
+    width: 288px;
+    max-width: calc(100vw - 48px);
+    align-items: stretch;
+    overflow-y: auto;
+    padding: 24px 16px;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 200ms ease, visibility 200ms ease;
+  }
+
+  .mobile-navigation-open .sidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .mobile-navigation-shell .sidebar .brand {
+    display: flex;
+    justify-content: flex-start;
+    padding: 0 8px 26px;
+  }
+
+  .mobile-navigation-shell .sidebar .brand .fstack-logo--sidebar {
+    width: 172px;
+  }
+
+  .mobile-navigation-shell .sidebar .nav-label,
+  .mobile-navigation-shell .sidebar .nav-link span:last-child,
+  .mobile-navigation-shell .sidebar-footer .profile-copy {
+    display: initial;
+  }
+
+  .sidebar nav {
+    width: 100%;
+  }
+
+  .mobile-navigation-shell .sidebar .company-context-label {
+    display: block;
+  }
+
+  .mobile-navigation-shell .sidebar .nav-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 10px;
+  }
+
+  .sidebar-footer {
+    width: auto;
+    display: block;
+    padding: 16px 8px 0;
+  }
+
+  body.mobile-drawer-open {
+    overflow: hidden;
+  }
+
+  .topbar {
+    position: relative;
+    z-index: 30;
+    min-height: 60px;
+    gap: 8px;
+    padding: 0 16px;
+  }
+
+  .breadcrumb {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .breadcrumb-company,
+  .breadcrumb-separator,
+  .header-mobile-brand,
+  .topbar-profile-link .user-menu-trigger-copy {
+    display: none;
+  }
+
+  .topbar-actions {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  .main-area {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .topbar-profile-link {
+    padding: 3px;
+  }
+
+  .page-content {
+    width: 100%;
+    padding: 16px 16px 32px;
+  }
+
+  .page-heading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .page-heading > :last-child:not(:first-child) {
+    align-self: flex-start;
+  }
+
+  .worker-detail-actions,
+  .worker-form-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .worker-detail-actions .button,
+  .worker-form-actions .button {
+    min-width: 0;
+  }
+
+  .worker-filters,
+  .report-filters,
+  .absence-filters,
+  .attendance-filters,
+  .payroll-period-form {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .worker-filters > *,
+  .report-filters > *,
+  .absence-filters > *,
+  .attendance-filters > *,
+  .payroll-period-form > * {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .worker-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .worker-table-wrap > table {
+    min-width: 640px;
+  }
+
+  .worker-form-grid,
+  .worker-detail-grid,
+  .dashboard-kpi-grid,
+  .dashboard-analytics-grid,
+  .attendance-summary,
+  .report-summary,
+  .profile-details-grid,
+  .profile-settings-grid,
+  .company-settings-grid,
+  .finiquito-document-parties,
+  .finiquito-document-facts,
+  .finiquito-signatures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .worker-detail-grid,
+  .dashboard-analytics-grid {
+    gap: 14px;
+  }
+
+  .worker-card,
+  .worker-form-section,
+  .worker-detail-card,
+  .dashboard-panel,
+  .profile-card,
+  .company-settings-card {
+    min-width: 0;
+  }
+
+  dialog,
+  [role="dialog"],
+  .modal-content {
+    width: 95vw;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  html.dark .mobile-menu-button {
+    border-color: #3f3f46;
+    background: #18181b;
+    color: #f4f4f5;
+  }
+}
+
+@media (max-width: 1023px) {
+  html.sidebar-collapsed .mobile-navigation-shell .sidebar {
+    width: 288px;
+    max-width: calc(100vw - 48px);
+    align-items: stretch;
+    padding: 24px 16px;
+  }
+
+  html.sidebar-collapsed .mobile-navigation-shell .sidebar .brand .fstack-logo--sidebar {
+    width: 172px;
+  }
+
+  html.sidebar-collapsed .mobile-navigation-shell .sidebar .brand {
+    justify-content: flex-start;
+  }
+
+  html.sidebar-collapsed .mobile-navigation-shell .sidebar .nav-label,
+  html.sidebar-collapsed .mobile-navigation-shell .sidebar .nav-link span:last-child,
+  html.sidebar-collapsed .mobile-navigation-shell .sidebar-footer .profile-copy,
+  html.sidebar-collapsed .mobile-navigation-shell .sidebar .company-context-label {
+    display: initial;
+  }
+
+  html.sidebar-collapsed .mobile-navigation-shell .sidebar .nav-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 10px;
+  }
+
+  html.sidebar-collapsed .mobile-navigation-shell .sidebar-footer {
+    width: auto;
+    display: block;
+    padding: 16px 8px 0;
+  }
+
+  html.sidebar-collapsed .mobile-navigation-shell .sidebar-footer .profile-row {
+    justify-content: flex-start;
+  }
+
+  html.sidebar-collapsed .main-area {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-content {
+    padding: 16px 16px 32px;
+  }
+
+  .profile-settings-grid,
+  .profile-details-grid,
+  .company-settings-grid,
+  .worker-detail-grid,
+  .worker-form-grid,
+  .dashboard-kpi-grid,
+  .dashboard-analytics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media print {

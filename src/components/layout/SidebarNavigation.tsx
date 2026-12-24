@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useMobileNavigation } from "./MobileNavigationProvider";
 
 export type SidebarItem = {
   label: string;
@@ -28,6 +29,7 @@ export function SidebarNavigation({
 }) {
   const pathname = usePathname() ?? "/";
   const currentPath = normalizeDashboardPath(pathname);
+  const { closeMenu } = useMobileNavigation();
 
   return (
     <nav aria-label="Navegación principal">
@@ -51,6 +53,7 @@ export function SidebarNavigation({
                   className={`nav-link${isActive ? " nav-link-active" : ""}`}
                   href={item.href}
                   key={item.href}
+                  onClick={closeMenu}
                   title={item.label}
                 >
                   <span aria-hidden="true" className="nav-icon">
